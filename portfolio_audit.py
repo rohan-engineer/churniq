@@ -44,6 +44,36 @@ def capacity(pairs):
     print("Bootstrap precision interval", estimates[12], estimates[487])
 
 
+def reliability(pairs):
+    """Five fixed-width bins. The rightmost bin includes an exact score of 1."""
+    groups = [[] for _ in range(5)]
+    for probability, label in pairs:
+        if not 0 <= probability <= 1 or label not in (0, 1):
+            raise ValueError("Expected a probability in [0, 1] and a binary label")
+        groups[min(int(probability * 5), 4)].append((probability, label))
+    return groups
+
+
+def print_reliability(pairs):
+    print("Risk band       N  Churned   Predicted    Observed   Gap (pp)")
+    total_gap = 0
+    for index, group in enumerate(reliability(pairs)):
+        end = "]" if index == 4 else ")"
+        band = f"[{index * 20},{(index + 1) * 20}{end}"
+        if not group:
+            print(f"{band:10} {0:6} {0:8}          -           -          -")
+            continue
+        count = len(group)
+        events = sum(y for _, y in group)
+        predicted = mean(p for p, _ in group)
+        observed = events / count
+        gap = 100 * (predicted - observed)
+        total_gap += count * abs(gap)
+        print(f"{band:10} {count:6} {events:8} {predicted:10.2%} {observed:11.2%} {gap:+10.2f}")
+    if pairs:
+        print(f"Weighted absolute bin gap: {total_gap / len(pairs):.2f} pp")
+
+
 def shift(rows, pairs):
     # Reweight monthly and fixed contracts while holding within-group outcomes fixed.
     groups = {True: [], False: []}
@@ -64,3 +94,4 @@ if __name__ == "__main__":
     feature_audit(rows, predictions)
     capacity(predictions)
     shift(rows, predictions)
+    print_reliability(predictions)
