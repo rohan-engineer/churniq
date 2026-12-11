@@ -6,6 +6,19 @@
 [![Tests](https://img.shields.io/badge/Tests-Pytest%20Passing-brightgreen.svg)]()
 [![License](https://img.shields.io/badge/License-MIT-green.svg)]()
 
+![ChurnIQ Calibration & Feature Audit](reports/audit_calibration_chart.png)
+
+### Key Audited Findings (`python portfolio_audit.py` on 7,043 Customers)
+- **Top-200 Risk Queue Capture:** **161 / 200 (80.5%)** actual churners (`95%` bootstrap precision: `75%–86%`)
+- **Calibration Audit:** Caught an **-11.24 percentage-point underprediction** (`65.4%` forecast vs `76.6%` observed churn) inside the `60–80%` risk band—hidden behind a `2.61 pp` aggregate gap
+- **Neural Network Test Performance (`1,409` held-out):** `0.8417 ROC-AUC` · `79.06% Accuracy`
+
+<p align="center">
+  <img src="reports/confusion_matrix.png" width="48%" alt="Confusion Matrix"/>
+  <img src="reports/eda_churn_overview.png" width="48%" alt="Churn Overview"/>
+</p>
+
+
 **ChurnIQ** is an end-to-end Machine Learning and Deep Learning platform designed to predict customer churn in telecommunications. By analyzing customer contract terms, payment habits, demographic profiles, and subscription services, ChurnIQ helps businesses proactively identify high-risk accounts and retain customers before they defect.
 
 This repository serves as a portfolio project demonstrating Python programming, robust data preprocessing without data leakage, neural network engineering with TensorFlow/Keras, RESTful API architecture with Flask, dynamic Chart.js dashboards, and automated test coverage with Pytest.
